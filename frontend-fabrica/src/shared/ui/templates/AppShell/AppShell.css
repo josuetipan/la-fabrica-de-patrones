@@ -1,0 +1,47 @@
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 56px;
+}
+
+.app-shell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.app-shell__brand {
+  color: var(--color-ink);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.app-shell__header nav {
+  display: flex;
+  gap: 18px;
+}
+
+.app-shell__header nav a {
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-shell__header nav a:hover {
+  color: var(--color-primary-strong);
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 24px, 1120px);
+    padding-top: 12px;
+  }
+
+  .app-shell__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
