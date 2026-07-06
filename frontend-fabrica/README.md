@@ -1,26 +1,47 @@
 # La Fabrica de Patrones
 
-Frontend en React + Vite con pnpm, organizado con Atomic Design para la interfaz y arquitectura hexagonal para separar dominio, aplicacion e infraestructura.
+Juego educativo 2D en React + Vite para practicar secuencias, patrones, logica, clasificacion y pensamiento computacional basico.
 
 ## Arquitectura
 
 ```text
 src/
-  app/                         # Composicion de la aplicacion
+  app/                         # Entrada de la aplicacion
     App.jsx
     styles/
-  features/
-    patterns/
-      domain/                  # Entidades y puertos
-      application/             # Casos de uso
-      infrastructure/          # Adaptadores, repositorios y datos externos
-  shared/
-    ui/
-      atoms/                   # Componentes pequenos y reutilizables
-      molecules/               # Composiciones simples
-      organisms/               # Bloques de interfaz
-      templates/               # Layouts de pagina
-      pages/                   # Pantallas
+  assets/
+    images/                    # Imagenes reales del juego
+      backgrounds/
+      characters/
+      patterns/
+      ui/
+  components/                  # Pantallas y piezas reutilizables del juego
+    StartScreen.jsx
+    StoryMode.jsx
+    Menu.jsx
+    LevelGame.jsx
+    PatternBuilder.jsx
+    PatternGuess.jsx
+    PatternBoard.jsx
+    PatternSlot.jsx
+    PatternPiece.jsx
+    Character.jsx
+    Feedback.jsx
+  game/                        # Datos, validacion y motor del juego
+    levels.js
+    patterns.js
+    gameEngine.js
+    validation.js
+  pages/
+    Game.jsx                   # Estado global y flujo entre pantallas
+```
+
+## Flujo MVP
+
+```text
+start -> story -> menu -> game -> final
+                    |
+                    -> builder -> guess -> menu
 ```
 
 ## Scripts

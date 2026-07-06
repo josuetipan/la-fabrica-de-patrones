@@ -1,0 +1,57 @@
+.pattern-piece {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 112px;
+  border: 0;
+  border-radius: 0;
+  padding: 6px;
+  color: var(--factory-ink);
+  background: transparent;
+  box-shadow: none;
+  transition:
+    transform 160ms ease,
+    outline-color 160ms ease;
+}
+
+.pattern-piece:hover,
+.pattern-piece--selected {
+  transform: translateY(-5px) rotate(-2deg);
+  box-shadow: 0 14px 0 rgba(38, 50, 74, 0.12);
+}
+
+.pattern-piece--selected {
+  outline: 4px solid rgba(155, 109, 255, 0.42);
+  outline-offset: 4px;
+}
+
+.pattern-piece--ghost {
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  border-width: 0;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.pattern-piece__image {
+  display: block;
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 0 rgba(38, 50, 74, 0.12));
+}
+
+.pattern-piece--ghost .pattern-piece__image {
+  width: min(86%, 220px);
+  height: min(86%, 220px);
+}
+
+@media (max-width: 720px) {
+  .pattern-piece {
+    width: 112px;
+    min-height: 126px;
+  }
+}
