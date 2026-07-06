@@ -1,0 +1,65 @@
+.character {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  border: 4px solid #26324a;
+  border-radius: 22px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 0 rgba(38, 50, 74, 0.12);
+}
+
+.character--success {
+  animation: characterCelebrate 700ms ease both;
+}
+
+.character--error {
+  animation: characterNod 520ms ease both;
+}
+
+.character__avatar {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 0 rgba(38, 50, 74, 0.12));
+}
+
+.character__copy {
+  display: grid;
+  gap: 2px;
+}
+
+.character__copy strong {
+  font-size: 1rem;
+}
+
+.character__copy span {
+  color: var(--factory-muted);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.character__copy p {
+  margin: 4px 0 0;
+  color: var(--factory-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+@keyframes characterCelebrate {
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes characterNod {
+  30% {
+    transform: rotate(-2deg);
+  }
+
+  70% {
+    transform: rotate(2deg);
+  }
+}
