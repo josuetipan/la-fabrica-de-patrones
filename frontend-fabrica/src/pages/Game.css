@@ -92,3 +92,37 @@
     display: block;
   }
 }
+
+@media (max-width: 640px) {
+  .music-toggle {
+    top: 10px;
+    right: 10px;
+    width: 48px;
+    height: 48px;
+    border-width: 3px;
+  }
+
+  .music-toggle__icon {
+    width: 24px;
+    height: 20px;
+  }
+
+  .music-toggle__icon::before {
+    top: 4px;
+    width: 9px;
+    height: 12px;
+  }
+
+  .music-toggle__icon::after {
+    top: 1px;
+    left: 7px;
+    width: 14px;
+    height: 18px;
+    border-width: 4px;
+  }
+
+  .music-toggle.is-muted::after {
+    width: 28px;
+    height: 4px;
+  }
+}

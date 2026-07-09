@@ -71,11 +71,7 @@
 }
 
 .lobby-cover__mode--play {
-  left: 31%;
-}
-
-.lobby-cover__mode--builder {
-  left: 69%;
+  left: 50%;
 }
 
 .lobby-cover__mode:hover {
@@ -447,6 +443,13 @@
   opacity: 1;
 }
 
+.level-head__difficulty {
+  width: min(96px, 12vw);
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .piece-tray {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -631,6 +634,87 @@
   box-shadow: 0 4px 0 rgba(38, 50, 74, 0.12);
 }
 
+.level-selector-screen {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  min-height: 100svh;
+  padding: clamp(14px, 2.4vw, 28px);
+  background: transparent;
+  align-content: start;
+}
+
+.level-selector-screen__back {
+  justify-self: end;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.level-selector-screen__back img {
+  display: block;
+  width: min(140px, 18vw);
+  height: auto;
+  object-fit: contain;
+}
+
+.level-selector-screen__header {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.level-selector-screen__header h1 {
+  margin: 0;
+  color: var(--factory-ink);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.level-selector-screen__header p {
+  margin: 0;
+  color: var(--factory-muted);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  font-weight: 800;
+}
+
+.level-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.level-selector-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  border: 4px solid #26324a;
+  border-radius: 24px;
+  padding: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 20px rgba(38, 50, 74, 0.14);
+  text-align: left;
+  cursor: pointer;
+}
+
+.level-selector-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8f4ff, #e1f6ff);
+}
+
+.level-selector-card.is-locked {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.level-selector-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
 .final-cover {
   position: fixed;
   inset: 0;
@@ -685,14 +769,94 @@
   }
 }
 
+@media (max-width: 920px) {
+  .level-selector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
+  .start-cover,
+  .story-cover,
+  .lobby-cover {
+    min-height: 100dvh;
+  }
+
+  .start-cover__image,
+  .story-cover__image,
+  .lobby-cover__image {
+    height: 100dvh;
+    object-position: center;
+  }
+
+  .lobby-cover__mode {
+    top: 70%;
+  }
+
+  .lobby-cover__mode img {
+    width: min(280px, 72vw);
+  }
+
+  .lobby-cover__exit {
+    top: 12px;
+    left: 12px;
+  }
+
+  .lobby-cover__exit img,
+  .story-cover__skip img,
+  .story-cover__play-icon {
+    width: min(110px, 28vw);
+  }
+
+  .story-cover__skip {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .start-cover .game-button img {
+    width: min(220px, 70vw);
+  }
+
   .screen {
     min-height: auto;
+    border-width: 4px;
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .screen h1 {
+    font-size: clamp(1.7rem, 8vw, 2.6rem);
+  }
+
+  .screen p,
+  .screen__lead {
+    font-size: 0.95rem;
+  }
+
+  .story-screen,
+  .mode-grid,
+  .character-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-card {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .level-selector-grid {
+    grid-template-columns: 1fr;
   }
 
   .level-head,
   .builder-head {
     flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .level-head__copy {
+    min-width: 0;
   }
 
   .level-screen {
@@ -702,10 +866,46 @@
   }
 
   .piece-tray__pieces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .level-playfield {
     grid-template-columns: 1fr;
+  }
+
+  .piece-tray__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .piece-tray .game-button img {
+    width: min(120px, 30vw);
+  }
+
+  .builder-actions .game-button img {
+    width: min(160px, 45vw);
+  }
+
+  .level-selector-screen {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .level-selector-card img {
+    height: 140px;
+  }
+
+  .final-cover__button img {
+    width: min(140px, 32vw);
+  }
+
+  .final-cover__button--retry {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .final-cover__button--exit {
+    right: 12px;
+    bottom: 12px;
   }
 }

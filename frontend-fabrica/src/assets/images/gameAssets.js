@@ -45,6 +45,21 @@ import decoracionVistoCorrecto from './ui/decoracion_visto_correcto.png'
 import iconoCorrecto from './ui/Icono_correcto.png'
 import iconoIncorrecto from './ui/Icono_incorrecto.png'
 import iconoReproduccionHistoria from './ui/Icono_reproduccion_historia.png'
+import iconoFacil from './ui/icono-facil.png'
+import iconoMedio from './ui/icono-medio.png'
+import iconoPro from './ui/icono-pro.png'
+import cap01 from './ui/CAP-01.png'
+import cap02 from './ui/CAP-02.png'
+import cap03 from './ui/CAP-03.png'
+import cap04 from './ui/CAP-04.png'
+import cap05 from './ui/CAP-05.png'
+import cap06 from './ui/CAP-06.png'
+import cap07 from './ui/CAP-07.png'
+import cap08 from './ui/CAP-08.png'
+import cap09 from './ui/CAP-09.png'
+import cap10 from './ui/CAP-10.png'
+import cap11 from './ui/CAP-11.png'
+import cap12 from './ui/CAP-12.png'
 
 export const backgrounds = {
   escenario,
@@ -159,4 +174,8 @@ export const uiImages = {
   iconoCorrecto,
   iconoIncorrecto,
   iconoReproduccionHistoria,
+  iconoFacil,
+  iconoMedio,
+  iconoPro,
+  capLevelImages: [cap01, cap02, cap03, cap04, cap05, cap06, cap07, cap08, cap09, cap10, cap11, cap12],
 }

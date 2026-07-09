@@ -26,6 +26,9 @@ export function LevelGame({
   const optionImageSize =
     optionCount <= 3 ? '148px' : optionCount <= 4 ? '128px' : optionCount <= 6 ? '104px' : '78px'
 
+  const difficultyIcon =
+    levelIndex < 4 ? uiImages.iconoFacil : levelIndex < 8 ? uiImages.iconoMedio : uiImages.iconoPro
+
   const evaluateItem = (slotIndex, itemId) => {
     if (!itemId || feedbackState === 'success') {
       return
@@ -67,6 +70,7 @@ export function LevelGame({
           <strong>{level.theme}</strong>
           <p>Secuencia {sequenceIndex + 1} de {level.sequences.length}</p>
         </div>
+        <img className="level-head__difficulty" src={difficultyIcon} alt="Nivel de dificultad" />
         <div className="progress-dots">
           {level.sequences.map((item) => (
             <img

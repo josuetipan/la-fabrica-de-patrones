@@ -50,14 +50,19 @@
 }
 
 @media (max-width: 780px) {
+  .pattern-board__mission h1 {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+  }
+
   .conveyor-belt {
-    min-height: 160px;
-    padding: 18px 10px 14px;
+    min-height: 180px;
+    padding: 12px 8px;
+    border-radius: 20px;
   }
 
   .conveyor-belt__track {
     grid-template-columns: repeat(var(--slot-count), minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
     padding-bottom: 4px;
   }
 }
