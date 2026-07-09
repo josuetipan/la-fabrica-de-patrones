@@ -42,6 +42,18 @@
   transform: translate(-50%, -50%);
 }
 
+.lobby-cover__age-icon {
+  position: absolute;
+  left: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  display: block;
+  width: min(180px, 24vw);
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .lobby-cover__exit {
   position: absolute;
   top: clamp(14px, 2vw, 28px);
@@ -113,6 +125,18 @@
   padding: 0;
   background: transparent;
   transform: translate(-50%, -50%);
+}
+
+.start-cover__age-icon {
+  position: absolute;
+  left: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  display: block;
+  width: min(180px, 24vw);
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .start-cover .game-button img {

@@ -48,6 +48,7 @@ import iconoReproduccionHistoria from './ui/Icono_reproduccion_historia.png'
 import iconoFacil from './ui/icono-facil.png'
 import iconoMedio from './ui/icono-medio.png'
 import iconoPro from './ui/icono-pro.png'
+import rangoEdad from './ui/rango-edad.png'
 import cap01 from './ui/CAP-01.png'
 import cap02 from './ui/CAP-02.png'
 import cap03 from './ui/CAP-03.png'
@@ -177,5 +178,6 @@ export const uiImages = {
   iconoFacil,
   iconoMedio,
   iconoPro,
+  rangoEdad,
   capLevelImages: [cap01, cap02, cap03, cap04, cap05, cap06, cap07, cap08, cap09, cap10, cap11, cap12],
 }

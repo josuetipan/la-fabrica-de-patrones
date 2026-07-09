@@ -9,6 +9,11 @@ export function StartScreen({ onStart }) {
         src={backgrounds.pantallaPrincipal}
         alt="Pantalla principal de La Fabrica de Patrones"
       />
+      <img
+        className="start-cover__age-icon"
+        src={uiImages.rangoEdad}
+        alt="Rango de edad"
+      />
       <button className="game-button game-button--primary" type="button" onClick={onStart}>
         <img src={uiImages.botonEmpezar} alt="Empezar" />
       </button>

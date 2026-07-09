@@ -23,6 +23,11 @@ export function Menu({ onPlay, onExit }) {
       >
         <img src={backgrounds.modoA} alt="Iniciar juego" />
       </button>
+      <img
+        className="lobby-cover__age-icon"
+        src={uiImages.rangoEdad}
+        alt="Rango de edad"
+      />
     </section>
   )
 }
