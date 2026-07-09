@@ -30,7 +30,7 @@ export function getNextGamePosition(levelIndex, sequenceIndex, levels) {
   }
 
   if (isLastSequence) {
-    return { screen: 'game', levelIndex: levelIndex + 1, sequenceIndex: 0 }
+    return { screen: 'level-selector', levelIndex, sequenceIndex: 0 }
   }
 
   return { screen: 'game', levelIndex, sequenceIndex: sequenceIndex + 1 }

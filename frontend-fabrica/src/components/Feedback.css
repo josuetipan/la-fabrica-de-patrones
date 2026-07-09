@@ -79,11 +79,37 @@
 
 
 @media (max-width: 640px) {
+  .feedback {
+    inset: auto 10px 12px;
+  }
+
   .feedback__panel {
-    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+    border-width: 4px;
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .feedback__spark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .feedback__spark img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .feedback h2 {
+    font-size: 1.08rem;
   }
 
   .feedback button {
     grid-column: 1 / -1;
+  }
+
+  .feedback button img {
+    width: min(128px, 38vw);
   }
 }

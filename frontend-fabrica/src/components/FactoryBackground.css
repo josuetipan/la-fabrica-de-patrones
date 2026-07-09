@@ -21,10 +21,20 @@
   display: grid;
   place-items: center;
   padding: 16px 24px;
+  overflow-y: auto;
 }
 
 @media (max-width: 760px) {
+  .factory-world {
+    min-height: 100dvh;
+  }
+
+  .factory-world__scene {
+    object-position: center;
+  }
+
   .factory-world__content {
-    padding: 16px;
+    padding: 12px;
+    align-content: start;
   }
 }

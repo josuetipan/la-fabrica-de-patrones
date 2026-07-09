@@ -63,12 +63,12 @@
 
 @media (max-width: 720px) {
   .pattern-slot {
-    min-height: 120px;
+    min-height: 96px;
+    border-radius: 18px;
   }
 
   .pattern-slot__empty-image {
-    width: min(86%, 120px);
-    height: min(86%, 120px);
+    width: min(80%, 110px);
+    height: min(80%, 110px);
   }
-
 }

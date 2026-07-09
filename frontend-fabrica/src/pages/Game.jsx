@@ -6,6 +6,7 @@ import { PatternBuilder } from '../components/PatternBuilder'
 import { PatternGuess } from '../components/PatternGuess'
 import { StartScreen } from '../components/StartScreen'
 import { StoryMode } from '../components/StoryMode'
+import { LevelSelector } from '../components/LevelSelector'
 import { backgrounds, storySlides, uiImages } from '../assets/images/gameAssets'
 import storyMusic from '../assets/audio/Alegria Show - KiKiKíKoKoKóPista Musical.mp3'
 import backgroundMusic from '../assets/audio/Música Bosque Mágico Instrumental│Música instrumental relajante.mp3'
@@ -27,6 +28,7 @@ export function Game() {
   const [gameLevels, setGameLevels] = useState(() => createRandomLevels())
   const [storyIndex, setStoryIndex] = useState(0)
   const [levelIndex, setLevelIndex] = useState(0)
+  const [unlockedLevels, setUnlockedLevels] = useState(() => Array(12).fill(false).map((_, index) => index === 0))
   const [sequenceIndex, setSequenceIndex] = useState(0)
   const [selectedItemId, setSelectedItemId] = useState(null)
   const [builderPattern, setBuilderPattern] = useState([])
@@ -157,8 +159,9 @@ export function Game() {
     setGameLevels(createRandomLevels())
     setLevelIndex(0)
     setSequenceIndex(0)
+    setUnlockedLevels(Array(12).fill(false).map((_, index) => index === 0))
     resetRoundState()
-    setScreen('game')
+    setScreen('level-selector')
   }
 
   const continueGame = () => {
@@ -168,16 +171,31 @@ export function Game() {
     setScreen(nextPosition.screen)
     setLevelIndex(nextPosition.levelIndex)
     setSequenceIndex(nextPosition.sequenceIndex)
+
+    if (nextPosition.screen === 'level-selector' && levelIndex + 1 < gameLevels.length) {
+      setUnlockedLevels((currentUnlockedLevels) => {
+        const nextUnlocked = [...currentUnlockedLevels]
+        nextUnlocked[levelIndex + 1] = true
+        return nextUnlocked
+      })
+    }
   }
 
-  const startBuilderMode = () => {
+  const handleSelectLevel = (selectedLevelIndex) => {
+    if (!unlockedLevels[selectedLevelIndex]) {
+      return
+    }
+
     playBackgroundMusic()
-    setBuilderPattern([])
-    setCustomPatterns([])
-    setGuessPattern(null)
-    setCustomGuessIndex(0)
+    setLevelIndex(selectedLevelIndex)
+    setSequenceIndex(0)
     resetRoundState()
-    setScreen('builder')
+    setScreen('game')
+  }
+
+  const handleBackToMenu = () => {
+    resetRoundState()
+    goToMenu()
   }
 
   const addBuilderItem = (itemId) => {
@@ -243,8 +261,17 @@ export function Game() {
       return (
         <Menu
           onPlay={startGameMode}
-          onBuilder={startBuilderMode}
           onExit={goToStart}
+        />
+      )
+    }
+
+    if (screen === 'level-selector') {
+      return (
+        <LevelSelector
+          unlockedLevels={unlockedLevels}
+          onSelectLevel={handleSelectLevel}
+          onBack={handleBackToMenu}
         />
       )
     }

@@ -1,7 +1,7 @@
 import { backgrounds, uiImages } from '../assets/images/gameAssets'
 import './GameScreens.css'
 
-export function Menu({ onPlay, onBuilder, onExit }) {
+export function Menu({ onPlay, onExit }) {
   return (
     <section className="lobby-cover">
       <img
@@ -21,14 +21,7 @@ export function Menu({ onPlay, onBuilder, onExit }) {
         type="button"
         onClick={onPlay}
       >
-        <img src={backgrounds.modoA} alt="Modo A: iniciar juego" />
-      </button>
-      <button
-        className="lobby-cover__mode lobby-cover__mode--builder"
-        type="button"
-        onClick={onBuilder}
-      >
-        <img src={backgrounds.modoB} alt="Modo B: crear secuencia" />
+        <img src={backgrounds.modoA} alt="Iniciar juego" />
       </button>
     </section>
   )
